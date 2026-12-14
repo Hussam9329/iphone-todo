@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "todo-app",
+    "name": "Mahami",
     "slug": "todo-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.hussam9329.mahami",
+      "infoPlist": {
+        "CFBundleDisplayName": "مهامي"
+      }
     },
     "android": {
       "adaptiveIcon": {
