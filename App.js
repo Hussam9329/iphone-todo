@@ -137,7 +137,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   title: { fontSize: 34, fontWeight: '700', color: '#1C1C1E', writingDirection: 'rtl' },
-  counter: { fontSize: 15, color: '#8E8E93', fontVariant: ['tabular-nums'] },
+  counter: { fontSize: 15, color: '#8E8E93', fontVariant: ['tabular-nums'], writingDirection: 'ltr' },
   row: { flexDirection: 'row-reverse', marginBottom: 16 },
   input: {
     flex: 1,
