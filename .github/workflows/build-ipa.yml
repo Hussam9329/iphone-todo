@@ -44,8 +44,16 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            | tail -50
-          test ${PIPESTATUS[0]} -eq 0
+            > build.log 2>&1 || {
+              echo "::group::Errors"
+              grep -nE "error|Error|ERROR|fatal|No such file|not found|Command PhaseScriptExecution" build.log | grep -v "export " | tail -80
+              echo "::endgroup::"
+              echo "::group::Last lines"
+              tail -150 build.log | cut -c1-400
+              echo "::endgroup::"
+              exit 1
+            }
+          tail -5 build.log
 
       - name: Package IPA
         run: |
